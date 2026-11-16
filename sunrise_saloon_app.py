@@ -1,3 +1,29 @@
+def load_inventory():
+    """Reads inventory.csv and returns an inventory dictionary."""
+    inventory = {}
+    file = open("inventory.csv", "r")
+    # Skip the header row ("item,quantity")
+    next(file)
+    for line in file:
+        # Clean up whitespace/newlines and split by comma
+        parts = line.strip().split(",")
+        if len(parts) == 2:
+            item_name = parts[0]
+            # Convert the quantity string to an integer
+            quantity = int(parts[1])
+            inventory[item_name] = quantity
+    file.close()
+    return inventory
+
+def save_inventory(inventory):
+    """Writes the current inventory dictionary back to inventory.csv."""
+    file = open("inventory.csv", "w")
+    # Write the header
+    file.write("item,quantity\n")
+    # Write each key-value pair as a comma-separated line
+    for item, quantity in inventory.items():
+        file.write(item + "," + str(quantity) + "\n")
+    file.close()
 inventory = {
     "can_bottled_beer": {"price": 4.00, "qty": 48, "reorder": 12}, 
     "draft_beer": {"price": 5.00, "qty": 30, "reorder": 10}, 

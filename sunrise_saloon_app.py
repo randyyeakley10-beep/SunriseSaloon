@@ -1,37 +1,29 @@
 def load_inventory():
-    """Reads inventory.csv and returns an inventory dictionary."""
+    """Reads inventory.csv and returns an inventory dictionary with price, qty, and reorder."""
     inventory = {}
     file = open("inventory.csv", "r")
-    # Skip the header row ("item,quantity")
-    next(file)
+    next(file)  # Skip the header row
     for line in file:
-        # Clean up whitespace/newlines and split by comma
         parts = line.strip().split(",")
-        if len(parts) == 2:
+        if len(parts) == 4:
             item_name = parts[0]
-            # Convert the quantity string to an integer
-            quantity = int(parts[1])
-            inventory[item_name] = quantity
+            price = float(parts[1])
+            qty = int(parts[2])
+            reorder = int(parts[3])
+            inventory[item_name] = {"price": price, "qty": qty, "reorder": reorder}
     file.close()
     return inventory
 
 def save_inventory(inventory):
     """Writes the current inventory dictionary back to inventory.csv."""
     file = open("inventory.csv", "w")
-    # Write the header
-    file.write("item,quantity\n")
-    # Write each key-value pair as a comma-separated line
-    for item, quantity in inventory.items():
-        file.write(item + "," + str(quantity) + "\n")
+    file.write("item,price,qty,reorder\n")
+    for item, details in inventory.items():
+        line = item + "," + str(details["price"]) + "," + str(details["qty"]) + "," + str(details["reorder"]) + "\n"
+        file.write(line)
     file.close()
-inventory = {
-    "can_bottled_beer": {"price": 4.00, "qty": 48, "reorder": 12}, 
-    "draft_beer": {"price": 5.00, "qty": 30, "reorder": 10}, 
-    "liquor": {"price": 35.00, "qty": 15, "reorder": 5}, 
-    "liqueurs": {"price": 28.00, "qty": 10, "reorder": 3}, 
-    "fruit": {"price": 12.00, "qty": 20, "reorder": 3}, 
-    "jello_shots": {"price": 1.00, "qty": 60, "reorder": 20}
-}
+
+inventory = load_inventory()
 
 def show_menu():
     print("\n--- SUNRISE SALOON INVENTORY MENU ---")
@@ -58,7 +50,6 @@ def add_or_update_item(inv):
         print("Item name cannot be blank.")
         return
 
-    # Validate price without try/except
     while True:
         price_input = input("Enter price ($): ").strip()
         # Checks if it's a valid number with an optional single decimal point
@@ -67,7 +58,6 @@ def add_or_update_item(inv):
             break
         print("Invalid input. Please enter a valid number for the price.")
 
-    # Validate quantity without try/except
     while True:
         qty_input = input("Enter quantity: ").strip()
         if qty_input.isdigit():
@@ -75,7 +65,6 @@ def add_or_update_item(inv):
             break
         print("Invalid input. Please enter a whole number for the quantity.")
 
-    # Validate reorder threshold without try/except
     while True:
         reorder_input = input("Enter reorder threshold: ").strip()
         if reorder_input.isdigit():
@@ -92,6 +81,36 @@ def add_or_update_item(inv):
         inv[item_name] = {"price": price, "qty": qty, "reorder": reorder}
         print("Successfully added new item: " + item_name + "!")
 
+def record_sale(inv):
+    print("\n--- RECORD A SALE ---")
+    item_name = input("Enter the item name being sold (e.g., can_bottled_beer): ").strip().lower()
+    
+    if item_name not in inv:
+        print("Error: That item does not exist in inventory.")
+        return
+
+    while True:
+        qty_input = input("Enter quantity sold: ").strip()
+        if qty_input.isdigit():
+            qty_sold = int(qty_input)
+            break
+        print("Invalid input. Please enter a whole number.")
+
+    current_qty = inv[item_name]["qty"]
+    if qty_sold > current_qty:
+        print("Error: Not enough stock! Current quantity available is " + str(current_qty) + ".")
+        return
+    
+    inv[item_name]["qty"] = current_qty - qty_sold
+    
+    total_price = qty_sold * inv[item_name]["price"]
+
+    file = open("sales.csv", "a")
+    file.write("2026-11-15," + item_name + "," + str(qty_sold) + "," + str(total_price) + "\n")
+    file.close()
+
+    print("Successfully recorded sale of " + str(qty_sold) + " " + item_name + "(s)! Total: $" + str(total_price))
+
 def main():
     while True:
         show_menu()
@@ -102,6 +121,7 @@ def main():
         elif choice == "2":
             add_or_update_item(inventory)
         elif choice == "3":
+            record_sale(inventory)
             print("\n[Coming soon] Record a sale feature will be available next week.")
         elif choice == "4":
             print("\n[Coming soon] Low-stock alerts feature will be available next week.")
@@ -110,6 +130,7 @@ def main():
         elif choice == "6":
             print("\n[Coming soon] 30-day simulation feature will be available next week.")
         elif choice == "7":
+            save_inventory(inventory)
             print("\nSaving data and exiting... Cheers!")
             break
         else:

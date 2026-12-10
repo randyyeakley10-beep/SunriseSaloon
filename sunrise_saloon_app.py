@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import csv
 import os
 
@@ -114,6 +115,61 @@ def record_sale(inv):
 
     print("Successfully recorded sale of " + str(qty_sold) + " " + item_name + "(s)! Total: $" + str(total_price))
 
+def create_sales_charts(rows):
+    revenue_by_item = {}
+    revenue_by_day = {}
+
+    for row in rows:
+        day = row[0].strip()
+        item = row[1].strip()
+        amount = float(row[3].strip())
+
+        if item in revenue_by_item:
+            revenue_by_item[item] = revenue_by_item[item] + amount
+        else:
+            revenue_by_item[item] = amount
+
+        if day in revenue_by_day:
+            revenue_by_day[day] = revenue_by_day[day] + amount
+        else:
+            revenue_by_day[day] = amount
+
+    # Chart 1: Revenue by Item
+    item_names = []
+    item_totals = []
+    for item in revenue_by_item:
+        item_names.append(item)
+        item_totals.append(round(revenue_by_item[item], 2))
+
+    plt.figure(figsize=(8, 5))
+    plt.bar(item_names, item_totals)
+    plt.title("Sunrise Saloon Revenue by Item (Nov 2026)")
+    plt.xlabel("Item")
+    plt.ylabel("Revenue ($)")
+    plt.xticks(rotation=25, ha="right")
+    plt.tight_layout()
+    plt.savefig("revenue_by_item.png")
+    plt.close()
+
+    # Chart 2: Revenue by Day
+    day_names = []
+    day_totals = []
+    for day in sorted(revenue_by_day):
+        day_names.append(day)
+        day_totals.append(round(revenue_by_day[day], 2))
+
+    plt.figure(figsize=(8, 5))
+    plt.plot(day_names, day_totals, marker="o")
+    plt.title("Sunrise Saloon Daily Sales Revenue (Nov 2026)")
+    plt.xlabel("Date")
+    plt.ylabel("Revenue ($)")
+    plt.xticks(rotation=25, ha="right")
+    plt.tight_layout()
+    plt.savefig("revenue_by_day.png")
+    plt.close()
+
+    print("Charts saved: revenue_by_item.png and revenue_by_day.png")
+
 def sales_report():
     if not os.path.exists("sales.csv"):
         print("\nNo sales recorded yet.")
@@ -167,6 +223,8 @@ def sales_report():
     print("\nRevenue by item:")
     for item in totals_by_item:
         print("  ", item, ": $", round(totals_by_item[item], 2), sep="")
+
+    create_sales_charts(rows)
 
 def main():
     while True:

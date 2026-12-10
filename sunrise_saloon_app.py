@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 import csv
 import os
+from simulation import run_thirty_day_simulation
 
 def load_inventory():
     """Reads inventory.csv and returns an inventory dictionary with price, qty, and reorder."""
@@ -242,7 +243,7 @@ def main():
         elif choice == "5":
             sales_report()
         elif choice == "6":
-            print("\n[Coming soon] 30-day simulation feature will be available next week.")
+            run_thirty_day_simulation()
         elif choice == "7":
             save_inventory(inventory)
             print("\nSaving data and exiting... Cheers!")

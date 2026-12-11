@@ -11,9 +11,24 @@ How can we optimize our weekly reorder quantities to prevent stockouts during hi
 **Busier Friday and Saturday Nights:** Fridays and Saturdays are assumed to be busier than Sunday through Thursday due to live-band nights, applying a `1.6x` demand multiplier on those two days rather than treating daily traffic as equal all week.
 
 ## How to Run
-1. Open the project folder in VS Code
-2. Run `main.py`
-3. Choose an option from the menu
+1. Clone the repository:
+   git clone [https://github.com/randyyeakley10-beep/YOUR-REPO-NAME.git](https://github.com/randyyeakley10-beep/YOUR-REPO-NAME.git)
+2. cd YOUR-REPO-NAME
+3. Install the libraries this app uses: pip install matplotlib
+4. Run the app (use `python3` on a Mac): python main.py
+5. Choose an option from the menu. Choose 7 to save and exit.
+6. Open the project folder in VS Code
+7. Run `main.py`
+8. Choose an option from the menu
+
+## Inventory Items
+
+- `can_bottled_beer`
+- `draft_beer`
+- `liquor`
+- `liqueurs`
+- `fruit`
+- `jello_shots`
 
 ## Menu Options
 1. View inventory

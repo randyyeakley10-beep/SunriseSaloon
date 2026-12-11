@@ -9,6 +9,7 @@ from simulation import run_simulation
 
 
 def show_menu():
+    """Prints the main Sunrise Saloon Inventory Manager menu options."""
     print("\n--- SUNRISE SALOON INVENTORY MENU ---")
     print("1. View inventory")
     print("2. Add or restock an item")
@@ -21,6 +22,7 @@ def show_menu():
 
 
 def main():
+    """Loads inventory data and runs the main menu loop until the user exits."""
     inventory = load_inventory()
 
     while True:

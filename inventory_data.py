@@ -14,6 +14,7 @@ def load_inventory():
     file.close()
     return inventory
 
+
 def save_inventory(inventory):
     """Writes the current inventory dictionary back to inventory.csv."""
     file = open("inventory.csv", "w")
@@ -25,6 +26,7 @@ def save_inventory(inventory):
 
 
 def view_inventory(inv):
+    """Prints all inventory items along with price, quantity, and reorder threshold."""
     print("\n--- CURRENT INVENTORY ---")
     for item, details in inv.items():
         print("Item: " + item)
@@ -35,6 +37,7 @@ def view_inventory(inv):
 
 
 def add_or_update_item(inv):
+    """Adds a new item to inventory or updates price, quantity, and reorder threshold for an existing item."""
     item_name = input("Enter the item name (e.g., can_bottled_beer, liqueurs): ").strip().lower()
     if item_name == "":
         print("Item name cannot be blank.")
@@ -73,6 +76,7 @@ def add_or_update_item(inv):
 
 
 def record_sale(inv):
+    """Deducts sold quantity from inventory and appends the sale record to sales.csv."""
     print("\n--- RECORD A SALE ---")
     item_name = input("Enter the item name being sold (e.g., can_bottled_beer): ").strip().lower()
 
@@ -102,7 +106,9 @@ def record_sale(inv):
 
     print("Successfully recorded sale of " + str(qty_sold) + " " + item_name + "(s)! Total: $" + str(total_price))
 
+
 def low_stock_alerts(inv):
+    """Displays items at or below their reorder threshold, flagging zero stock as out of stock."""
     print("\n--- LOW-STOCK ALERTS ---")
     found_low = False
 

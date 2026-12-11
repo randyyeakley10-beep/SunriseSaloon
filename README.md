@@ -41,9 +41,11 @@ How can we optimize our weekly reorder quantities to prevent stockouts during hi
 Running option 5 generates a text sales summary from recorded transactions along with historical charts saved in the project folder:
 
 **Historical Revenue by Item (`revenue_by_item_30_days.png`)**: Compares recorded sales revenue across menu items so management can see which drinks or bar items generate the most money.
+
   ![Sunrise Saloon Historical Revenue by Item](revenue_by_item_30_days.png)
 
 **Historical Daily Sales Revenue (`revenue_by_day_30_days.png`)**: Tracks recorded sales revenue by date to show busier versus slower days for shift and stock planning.
+
   ![Sunrise Saloon Historical Daily Sales Revenue](revenue_by_day_30_days.png)
 
 ## 7-Day Weekly Stocking Simulation (Option 6)
@@ -51,12 +53,15 @@ Running option 6 simulates **1,000 weeks** (7 days per week, Sunday through Satu
 
 ### Simulation Results & Charts
 **Weekly Stockout Days by Extra Order (`simulation_results_weekly_stockout_days.png`)**: Compares average stockout days per week across six extra-order options (`+0`, `+5`, `+10`, `+15`, `+20`, `+25`). Ordering **`+15` extra units per item** drops average weekly stockouts below the `0.5`-day target (from ~2.0+ days at `+0` down to ~0.3 days at `+15`).
+
   ![Weekly Stockout Days by Extra Order](simulation_results_weekly_stockout_days.png)
 
 **Simulated Weekly Revenue by Day (`revenue_by_day_7_days.png`)**: Shows projected average daily revenue from Sunday through Saturday under the recommended order level, highlighting the Friday and Saturday live-band revenue spikes.
+
   ![Simulated Weekly Revenue by Day](revenue_by_day_7_days.png)
 
 **Simulated Weekly Revenue by Item (`revenue_by_item_7_days.png`)**: Compares projected average weekly revenue across each inventory item under the recommended weekly restock plan.
+
   ![Simulated Weekly Revenue by Item](revenue_by_item_7_days.png)
 
 ### Key Trade-Offs & Assumptions

@@ -5,7 +5,7 @@ from inventory_data import view_inventory
 from inventory_data import add_or_update_item
 from inventory_data import record_sale
 from reports import sales_report
-from simulation import run_thirty_day_simulation
+from simulation import run_simulation
 
 
 def show_menu():
@@ -15,7 +15,7 @@ def show_menu():
     print("3. Record a sale")
     print("4. Show low-stock alerts")
     print("5. Sales report with charts")
-    print("6. Run 30-day simulation")
+    print("6. Run 7-day weekly order simulation")
     print("7. Save and exit")
     print("8. Concert planning")
 
@@ -38,7 +38,7 @@ def main():
         elif choice == "5":
             sales_report()
         elif choice == "6":
-            run_thirty_day_simulation()
+            run_simulation()
         elif choice == "7":
             save_inventory(inventory)
             print("\nSaving data and exiting... Cheers!")

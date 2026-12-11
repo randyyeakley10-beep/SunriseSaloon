@@ -17,9 +17,6 @@ How can we optimize our weekly reorder quantities to prevent stockouts during hi
 3. Install the libraries this app uses: pip install matplotlib
 4. Run the app (use `python3` on a Mac): python main.py
 5. Choose an option from the menu. Choose 7 to save and exit.
-6. Open the project folder in VS Code
-7. Run `main.py`
-8. Choose an option from the menu
 
 ## Inventory Items
 

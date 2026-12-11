@@ -1,7 +1,7 @@
 item,price,qty,reorder
-can_bottled_beer,4.0,48,12
+can_bottled_beer,4.0,13,15
 draft_beer,5.0,30,10
-liquor,35.0,15,5
+liquor,35.0,14,5
 liqueurs,28.0,10,3
 fruit,12.0,20,3
 jello_shots,1.0,60,20

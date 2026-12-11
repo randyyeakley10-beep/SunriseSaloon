@@ -7,6 +7,9 @@ keeps inventory counts and transaction records in one place for easy management.
 ## Business Question
 How can we optimize our weekly reorder quantities to prevent stockouts during high-volume Friday and Saturday live-band nights?
 
+## Assumption
+**Busier Friday and Saturday Nights:** Fridays and Saturdays are assumed to be busier than Sunday through Thursday due to live-band nights, applying a `1.6x` demand multiplier on those two days rather than treating daily traffic as equal all week.
+
 ## How to Run
 1. Open the project folder in VS Code
 2. Run `main.py`

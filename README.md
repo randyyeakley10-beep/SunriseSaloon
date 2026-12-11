@@ -33,14 +33,14 @@ Running option 5 generates a text sales summary along with two charts saved in t
   ![Sunrise Saloon Daily Sales Revenue](revenue_by_day.png)
 
 ## Files
-`main.py` - runs the menu loop and connects the app modules
-`inventory_data.py` - loads, saves, views, updates, and records inventory and sales data
-`reports.py` - generates the sales text report and matplotlib charts
-`simulation.py` - runs the 30-day demand simulation with Friday restocks
-`inventory.csv` - bar item stock data
-`sales.csv` - recorded sales transactions
-`revenue_by_item.png` - bar chart of revenue by item
-`revenue_by_day.png` - line chart of daily sales revenue
+-`main.py` - runs the menu loop and connects the app modules
+-`inventory_data.py` - loads, saves, views, updates, and records inventory and sales data
+-`reports.py` - generates the sales text report and matplotlib charts
+-`simulation.py` - runs the 30-day demand simulation with Friday restocks
+-`inventory.csv` - bar item stock data
+-`sales.csv` - recorded sales transactions
+-`revenue_by_item.png` - bar chart of revenue by item
+-`revenue_by_day.png` - line chart of daily sales revenue
 
 ## Author
 Randy Yeakley

@@ -7,9 +7,6 @@ keeps inventory counts and transaction records in one place for easy management.
 ## Business Question
 How can we optimize our weekly reorder quantities to prevent stockouts during high-volume Friday and Saturday live-band nights?
 
-## Assumption
-**Busier Friday and Saturday Nights:** Fridays and Saturdays are assumed to be busier than Sunday through Thursday due to live-band nights, applying a `1.6x` demand multiplier on those two days rather than treating daily traffic as equal all week.
-
 ## How to Run
 1. Clone the repository:
    git clone [https://github.com/randyyeakley10-beep/YOUR-REPO-NAME.git](https://github.com/randyyeakley10-beep/YOUR-REPO-NAME.git)
@@ -67,6 +64,7 @@ Running option 6 simulates **1,000 weeks** (7 days per week, Sunday through Satu
 ### Key Trade-Offs & Assumptions
 * **Stockout vs. Overstock Trade-Off:** Ordering `+20` or `+25` extra units per item pushes stockout days near zero, but ties up extra cash and cooler/shelf space. Ordering `+15` extra units per item hits the sweet spot of keeping stockouts under half a day per week without excessive over-ordering.
 * **Modeling Assumptions:** Each simulated week starts with current `inventory.csv` quantities plus the tested extra order; regular days draw random item-specific demand, Friday and Saturday multiply demand by `1.6x`, and any day where at least one item runs out counts as a stockout day.
+* **Busier Friday and Saturday Nights:** Fridays and Saturdays are assumed to be busier than Sunday through Thursday due to live-band nights, applying a 1.6x demand multiplier on those two days rather than treating daily traffic as equal all week.
 
 ## Files
 - `main.py` - runs the menu loop and connects the app modules

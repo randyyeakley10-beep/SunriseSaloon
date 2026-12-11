@@ -8,9 +8,8 @@ keeps inventory counts and transaction records in one place for easy management.
 How can we optimize our weekly reorder quantities to prevent stockouts during high-volume Friday and Saturday live-band nights?
 
 ## How to Run
-1. Clone the repository:
-   git clone [https://github.com/randyyeakley10-beep/YOUR-REPO-NAME.git](https://github.com/randyyeakley10-beep/YOUR-REPO-NAME.git)
-2. cd YOUR-REPO-NAME
+1. Clone the repository: git clone https://github.com/randyyeakley10-beep/sunrise-saloon-inventory.git
+2. cd sunrise-saloon-inventory
 3. Install the libraries this app uses: pip install matplotlib
 4. Run the app (use `python3` on a Mac): python main.py
 5. Choose an option from the menu. Choose 7 to save and exit.

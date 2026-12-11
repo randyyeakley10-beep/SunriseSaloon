@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 
 
 def create_sales_charts(rows):
+    """Aggregates sales rows by item and date and saves historical revenue charts."""
     revenue_by_item = {}
     revenue_by_day = {}
 
@@ -60,6 +61,7 @@ def create_sales_charts(rows):
 
 
 def sales_report():
+    """Reads sales.csv, prints summary metrics and item totals, and generates sales charts."""
     if not os.path.exists("sales.csv"):
         print("\nNo sales recorded yet.")
         return

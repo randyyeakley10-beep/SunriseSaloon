@@ -14,6 +14,7 @@ ITEM_CHART_FILENAME = "revenue_by_item.png" # Average weekly revenue by item cha
 
 
 def load_simulation_inventory(filename):
+    """Reads inventory rows from filename and returns a list of [item, price, qty, reorder]."""
     items = []
     if not os.path.exists(filename):
         return items
@@ -226,4 +227,5 @@ def run_simulation():
 
 
 def run_weekly_simulation():
+    """Runs the 7-day weekly stocking simulation."""
     run_simulation()

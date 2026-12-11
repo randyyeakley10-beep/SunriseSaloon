@@ -34,7 +34,7 @@ def main():
         elif choice == "3":
             record_sale(inventory)
         elif choice == "4":
-            print("\n[Coming soon] Low-stock alerts feature will be available next week.")
+            low_stock_alerts(inventory)
         elif choice == "5":
             sales_report()
         elif choice == "6":

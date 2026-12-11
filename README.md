@@ -22,7 +22,7 @@ How can we optimize our weekly reorder quantities to prevent stockouts during hi
 7. Save and exit
 8. Concert planning
 
-## Sales Reports and Charts (Option 5)
+## Sales Reports and Charts
 Running option 5 generates a text sales summary from recorded transactions along with historical charts saved in the project folder:
 
 **Historical Revenue by Item (`revenue_by_item_30_days.png`)**: Compares recorded sales revenue across menu items so management can see which drinks or bar items generate the most money.
